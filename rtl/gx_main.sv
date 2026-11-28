@@ -231,6 +231,7 @@ module gx_main (
     // back through
     input      [25:0] tile_base,
     input      [25:0] obj_base,
+    input      [26:0] psac_base,         // Type 1: gfx3 (the K053936's CROM)
     output reg        gfx_cs,
     output reg [23:0] gfx_addr,          // granule: 27-bit byte addresses (Rushing Heroes' sprites reach 75 MB)
     input             gfx_ok,
@@ -874,7 +875,7 @@ endfunction
 // q = o/4 and r = o%4 the row and the byte within it fall out of r alone.
 reg         rom_half;
 reg  [ 2:0] gfx_sel;                         // byte within the granule
-reg         gfx_five;                        // the fifth-bit part (one byte)
+reg         gfx_five;                        // one byte, no rom_half toggle
 reg         gfx_word;                        // a 16-bit word, not a byte
 
 // ub is the word address; the window is read a byte at a time, so which byte
@@ -923,6 +924,13 @@ wire [26:0] sr_byte4 = 27'(obj_base) + 27'({ sr_w[22:2], 3'b000 }) + 27'({ sr_w[
 wire [22:0] sr_five = { 1'b0, rmrd_addr[22:2] } + ( sr_off[2] ? 23'd0 : 23'd1 );
 wire [26:0] sr_byte5 = 27'(obj_base) + 27'({ sr_five, 3'b000 }) + 27'd4;
 wire        sr_is5   = sr_off[1:0] == 2'd2 || sr_off[1:0] == 2'd3;
+
+// Type 1, type1_roz_r1: 0xf00000-0xf3ffff reads gfx3 as host-order u32s, so
+// the CPU's byte A is gfx3 byte (A & ~3) + 3 - A[1:0]. A word read takes the
+// low lane's byte and the one above it. Open Golf reads it in play
+// (PC 0x227b7c), checked against MAME's values at 0xf00100 and 0xf01280.
+wire [17:0] pr_a    = 18'(ub - 24'hf00000) + ( ube[1] ? 18'd0 : 18'd1 );
+wire [26:0] pr_byte = psac_base + 27'({ pr_a[17:2], 2'b11 - pr_a[1:0] });
 
 // ------------------------------------------------------------ ROM cache
 reg         cr_cs;
@@ -1078,6 +1086,16 @@ always @(posedge clk) begin
                 gfx_sel  <= sr_is5 ? sr_byte5[2:0]  : sr_byte4[2:0];
                 gfx_five <= sr_is5; gfx_word <= !sr_is5;
                 ust <= U_GFX;
+            end else if( t1 && ub >= 24'hf00000 && ub < 24'hf40000 ) begin
+                gfx_cs <= 1; gfx_addr <= pr_byte[26:3]; gfx_sel <= pr_byte[2:0];
+                gfx_word <= ube == 2'b11; gfx_five <= ube != 2'b11;
+                ust <= U_GFX;
+            end else if( t1 && ub >= 24'hf40000 && ub < 24'hf80000 ) begin
+                // type1_roz_r2 indexes past the end of gfx3 (byte 0xc00000
+                // on), so MAME's value is whatever follows the region; the
+                // one byte it returned in play (0xf400c0) was 0
+                io_q <= 16'd0;
+                usrc <= R_IO;
             end else if( ub >= 24'hd20000 && ub < 24'hd24000 ) begin
                 spr_ram_cs <= 1; spr_ram_addr <= ua[13:1];
                 if( uwe ) spr_ram_we <= ube;

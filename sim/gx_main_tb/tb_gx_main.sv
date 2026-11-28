@@ -806,7 +806,7 @@ gx_main dut (
     .obj_rom_addr, .obj_rom_cs, .obj_rom_ok, .obj_rom_data, .obj_pf_addr, .obj_pf_cs,
     // the ROM readback windows: the bench answers with zero, which is what
     // the board did before they existed
-    .tile_base(26'(tile_base)), .obj_base(26'(obj_base)),
+    .tile_base(26'(tile_base)), .obj_base(26'(obj_base)), .psac_base(27'd0),
     .gfx_cs, .gfx_addr, .gfx_ok, .gfx_data,
     .snd_wr, .snd_rd, .snd_addr, .snd_dout, .snd_din(snd_din_mux),
     .inputs(tb_inputs), .coins(tb_coins), .dsw(16'hFEFF), .service(8'hFF),

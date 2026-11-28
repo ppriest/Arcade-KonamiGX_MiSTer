@@ -32,6 +32,13 @@ DE10-nano.
 
 ## History
 
+* **Arcade-KonamiGXT1_20261128**
+  * The K053936 ROM readback at `0xf00000` (MAME's `type1_roz_r1`), which Open Golf reads in play
+  * Demoted Open Golf Championship and Golfing Greats 2 to `releases/_Unsupported` due to graphic issues which, whilst not unplayable, are not likely to be addressed soon:
+    * Some sprites are offset
+    * The water effect graphic and sounds are used when on the green
+    * General scenery glitches
+
 * **Arcade-KonamiGX_20261110**
   * Fix: ESC and video rendering for Salamander 2 finally closing ([#9](https://github.com/ppriest/Arcade-KonamiGX_MiSTer/issues/9))
   * Fix: Remove rom patch from Tokimeki
@@ -147,7 +154,7 @@ Its own bitstream, `KonamiGXT1`, released as `Arcade-KonamiGXT1_<date>.rbf` (doc
 | Name | Year | SDRAM | Notes |
 |-|-|-|-|
 | Racin' Force | 1994 | 64 MB | Plays on the board; steering and gas through the ADC0834 |
-| Konami's Open Golf Championship / Golfing Greats 2 | 1994 | 64 MB | Plays on the board (`MACHINE_NOT_WORKING` in MAME). Open Golf: four players, coins 3 and 4 on P3 and P4. Golfing Greats 2: each player's swing on their own left stick pushed up, or Swing (button 4) at full |
+| Konami's Open Golf Championship / Golfing Greats 2 | 1994 | 64 MB | **Unsupported** (`releases/_Unsupported`): loads and plays, but too broken to count as working: sprites offset, the wrong graphic when the ball is hit, water sounds continuously (`MACHINE_NOT_WORKING` in MAME). Open Golf: four players, coins 3 and 4 on P3 and P4. Golfing Greats 2: each player's swing on their own left stick pushed up, or Swing (button 4) at full |
 
 The road and terrain are MAME's renderer (`type1_draw_terrain`, which MAME calls an
 approximation), drawn into a DDR3 frame store over the frame after the game sets it up and shown
