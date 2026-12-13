@@ -32,6 +32,11 @@ DE10-nano.
 
 ## History
 
+* **Arcade-KonamiGX_20261212**, **Arcade-KonamiGXT1_20261212**, **Arcade-KonamiGXT34_20261212**
+  * MiSTer framework (`sys/`) updated to the current template: `hps_io`'s analog triggers and
+    optional force feedback, the triple-buffered `arcade_video` fix, registered analog audio pins
+  * No core changes
+
 * **Arcade-KonamiGXT1_20261128**
   * The K053936 ROM readback at `0xf00000` (MAME's `type1_roz_r1`), which Open Golf reads in play
   * Demoted Open Golf Championship and Golfing Greats 2 to `releases/_Unsupported` due to graphic issues which, whilst not unplayable, are not likely to be addressed soon:
@@ -42,7 +47,7 @@ DE10-nano.
 * **Arcade-KonamiGX_20261110**
   * Fix: ESC and video rendering for Salamander 2 finally closing ([#9](https://github.com/ppriest/Arcade-KonamiGX_MiSTer/issues/9))
   * Fix: Remove rom patch from Tokimeki
-  * Fix: Suggestion to review 054539 soundchip emulation versus Furrtek notes. Should be improved audio and close ([#4](https://github.com/ppriest/Arcade-KonamiGX_MiSTer/issues/4))
+  * Fix: Suggestion to review 054539 soundchip emulation versus Furrtek notes. Should be improved audio and close ([#4](https://github.com/ppriest/Arcade-KonamiGX_MiSTer/issues/4)
   * All thanks to @niknakniknak
 
 * **Arcade-KonamiGXT34_20261030**
